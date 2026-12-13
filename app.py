@@ -5,7 +5,9 @@ from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 
 app = Flask(__name__)
-app.secret_key = "parking-management-secret-key"
+import os
+
+app.secret_key = os.environ.get("SECRET_KEY")
 
 initialize_database()
 
@@ -360,4 +362,8 @@ def vehicle_records():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+    host="0.0.0.0",
+    port=5000,
+    debug=os.environ.get("FLASK_DEBUG") == "1"
+)
