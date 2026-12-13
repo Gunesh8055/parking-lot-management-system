@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Vehicle Entry</h1>
+    <p>Register a new vehicle and assign its parking space.</p>
+</div>
+
+<div class="records entry-form">
+
+    <h2>Register Vehicle</h2>
+
+    <form method="POST" action="{{ url_for('vehicle_entry') }}">
+
+        <label for="registration_number">
+            Vehicle Registration Number
+        </label>
+
+        <input type="text" id="registration_number" name="registration_number" placeholder="Example: KA22AB1234"
+            maxlength="20" required>
+
+        <label for="vehicle_type">Vehicle Type</label>
+
+        <select id="vehicle_type" name="vehicle_type" required>
+            <option value="">Select vehicle type</option>
+            <option value="Car">Car</option>
+            <option value="Bike">Bike</option>
+            <option value="Scooter">Scooter</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" class="submit-btn">
+            Register Vehicle
+        </button>
+
+    </form>
+
+    <a class="back-link" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

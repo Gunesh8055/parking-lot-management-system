@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ParkEase | Parking Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=2) }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <h2>ParkEase<span>.</span></h2>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('vehicle_entry') }}"
+                class="{{ 'active' if request.endpoint == 'vehicle_entry' else '' }}">
+                <span>＋</span> Vehicle Entry
+            </a>
+
+            <a href="{{ url_for('vehicle_exit') }}"
+                class="{{ 'active' if request.endpoint == 'vehicle_exit' else '' }}">
+                <span>↗</span> Vehicle Exit
+            </a>
+
+            <a href="{{ url_for('parking_slots') }}"
+                class="{{ 'active' if request.endpoint == 'parking_slots' else '' }}">
+                <span>▤</span> Parking Slots
+            </a>
+
+            <a href="{{ url_for('vehicle_records') }}"
+                class="{{ 'active' if request.endpoint == 'vehicle_records' else '' }}">
+                <span>▧</span> Vehicle Records
+            </a>
+
+            <div class="sidebar-footer">
+                ParkEase Parking Management System
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

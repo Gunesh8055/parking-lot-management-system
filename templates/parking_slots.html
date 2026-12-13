@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Parking Floor Plan</h1>
+    <p>Live view of parking space availability and vehicle occupancy.</p>
+</div>
+
+<!-- Parking summary -->
+
+<div class="slot-summary">
+
+    <div class="slot-summary-card">
+        <p>Total Parking Spaces</p>
+        <h2>{{ total_slots }}</h2>
+    </div>
+
+    <div class="slot-summary-card">
+        <p>Occupied Spaces</p>
+        <h2>{{ occupied_slots }}</h2>
+    </div>
+
+    <div class="slot-summary-card">
+        <p>Available Spaces</p>
+        <h2>{{ available_slots }}</h2>
+    </div>
+
+</div>
+
+<!-- Floor plan -->
+
+<div class="floor-panel">
+
+    <div class="floor-heading">
+
+        <div>
+            <h2>GROUND FLOOR</h2>
+            <p>Parking Area · {{ total_slots }} Spaces</p>
+        </div>
+
+        <div class="floor-legend">
+            <span>
+                <i class="legend-box available"></i>
+                Available
+            </span>
+
+            <span>
+                <i class="legend-box occupied"></i>
+                Occupied
+            </span>
+        </div>
+
+    </div>
+
+    <div class="parking-building">
+
+        <!-- Entrance -->
+
+        <div class="floor-entrance">
+            <span>ENTRANCE</span>
+            <span class="entrance-arrow">↓</span>
+        </div>
+
+        <!-- Parking Row A -->
+
+        <div class="parking-bank">
+
+            <div class="bank-label">PARKING ROW A</div>
+
+            <div class="floor-slots">
+
+                {% for slot in slots[:10] %}
+
+                <div class="floor-slot {{ 'occupied' if slot.status == 'Occupied' else 'available' }}">
+
+                    <div class="bay-number">
+                        {{ slot.slot_number }}
+                    </div>
+
+                    <div class="bay-car">
+
+                        {% if slot.status == 'Occupied' %}
+
+                        {% if slot.vehicle_type in ['Bike', 'Scooter'] %}
+                        🏍️
+                        {% else %}
+                        🚗
+                        {% endif %}
+
+                        {% else %}
+
+                        <span class="empty-bay">P</span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if slot.status == 'Occupied' %}
+
+                    <div class="bay-registration">
+                        {{ slot.registration_number }}
+                    </div>
+
+                    <div class="bay-status">OCCUPIED</div>
+
+                    {% else %}
+
+                    <div class="bay-status">AVAILABLE</div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Main driving aisle -->
+
+        <div class="driving-aisle">
+            <div class="aisle-line"></div>
+            <span>↔</span>
+            <strong>MAIN DRIVING AISLE</strong>
+            <span>↔</span>
+            <div class="aisle-line"></div>
+        </div>
+
+        <!-- Parking Row B -->
+
+        <div class="parking-bank">
+
+            <div class="bank-label">PARKING ROW B</div>
+
+            <div class="floor-slots">
+
+                {% for slot in slots[10:20] %}
+
+                <div class="floor-slot {{ 'occupied' if slot.status == 'Occupied' else 'available' }}">
+
+                    <div class="bay-number">
+                        {{ slot.slot_number }}
+                    </div>
+
+                    <div class="bay-car">
+
+                        {% if slot.status == 'Occupied' %}
+
+                        {% if slot.vehicle_type in ['Bike', 'Scooter'] %}
+                        🏍️
+                        {% else %}
+                        🚗
+                        {% endif %}
+
+                        {% else %}
+
+                        <span class="empty-bay">P</span>
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if slot.status == 'Occupied' %}
+
+                    <div class="bay-registration">
+                        {{ slot.registration_number }}
+                    </div>
+
+                    <div class="bay-status">OCCUPIED</div>
+
+                    {% else %}
+
+                    <div class="bay-status">AVAILABLE</div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- Exit -->
+
+        <div class="floor-exit">
+            <span class="exit-arrow">↑</span>
+            <span>EXIT</span>
+        </div>
+
+    </div>
+
+    <div class="floor-note">
+        <span>●</span>
+        Parking slot status updates automatically when vehicles enter or exit.
+    </div>
+
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="back-link">
+    ← Back to Dashboard
+</a>
+
+{% endblock %}

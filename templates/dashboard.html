@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome to the ParkEase Parking Management System.</p>
+</div>
+
+<!-- Dashboard statistics -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Total Parking Slots</p>
+            <h2>{{ total_slots }}</h2>
+        </div>
+        <div class="stat-icon">🅿️</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Occupied Slots</p>
+            <h2>{{ occupied_slots }}</h2>
+        </div>
+        <div class="stat-icon">🚗</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Available Slots</p>
+            <h2>{{ available_slots }}</h2>
+        </div>
+        <div class="stat-icon">🟢</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Currently Parked Vehicles</p>
+            <h2>{{ total_vehicles }}</h2>
+        </div>
+        <div class="stat-icon">🚘</div>
+    </div>
+
+</div>
+
+<!-- Quick actions -->
+
+<div class="section-header">
+    <h2>Quick Actions</h2>
+</div>
+
+<div class="quick-actions">
+
+    <a href="{{ url_for('vehicle_entry') }}" class="action-card">
+        <span>＋</span>
+        <h3>Vehicle Entry</h3>
+        <p>Register a new vehicle and assign a parking slot.</p>
+    </a>
+
+    <a href="{{ url_for('vehicle_exit') }}" class="action-card">
+        <span>🚙</span>
+        <h3>Vehicle Exit</h3>
+        <p>Find a parked vehicle and calculate its parking fee.</p>
+    </a>
+
+</div>
+
+<!-- Recent records -->
+
+<div class="section-header">
+    <h2>Recent Vehicle Records</h2>
+
+    <a href="{{ url_for('vehicle_records') }}" class="view-all">
+        View All Records →
+    </a>
+</div>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Registration Number</th>
+                <th>Vehicle Type</th>
+                <th>Parking Slot</th>
+                <th>Entry Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for vehicle in recent_vehicles %}
+
+            <tr>
+                <td><strong>{{ vehicle.registration_number }}</strong></td>
+                <td>{{ vehicle.vehicle_type }}</td>
+                <td>{{ vehicle.slot_number or 'N/A' }}</td>
+                <td>{{ vehicle.entry_time }}</td>
+                <td>
+                    <span class="status {{ vehicle.status|lower }}">
+                        {{ vehicle.status }}
+                    </span>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="5" class="empty-message">
+                    No vehicle records found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

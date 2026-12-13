@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Vehicle Records</h1>
+    <p>View and manage all parking activity records.</p>
+</div>
+
+<div class="record-summary">
+
+    <div class="record-summary-card">
+        <p>Total Records</p>
+        <h2>{{ total_records }}</h2>
+    </div>
+
+    <div class="record-summary-card">
+        <p>Currently Parked</p>
+        <h2>{{ parked_count }}</h2>
+    </div>
+
+    <div class="record-summary-card">
+        <p>Exited Vehicles</p>
+        <h2>{{ exited_count }}</h2>
+    </div>
+
+</div>
+
+<div class="records-panel">
+
+    <div class="section-header">
+        <h2>All Vehicle Records</h2>
+    </div>
+
+    <form method="GET" action="{{ url_for('vehicle_records') }}" class="record-filter">
+
+        <input type="text" name="search" placeholder="Search registration number..." value="{{ search }}">
+
+        <select name="status">
+
+            <option value="All" {% if status=='All' %}selected{% endif %}>
+                All Vehicles
+            </option>
+
+            <option value="Parked" {% if status=='Parked' %}selected{% endif %}>
+                Currently Parked
+            </option>
+
+            <option value="Exited" {% if status=='Exited' %}selected{% endif %}>
+                Exited Vehicles
+            </option>
+
+        </select>
+
+        <button type="submit" class="submit-btn">
+            Search
+        </button>
+
+        <a href="{{ url_for('vehicle_records') }}" class="reset-btn">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Registration</th>
+                    <th>Type</th>
+                    <th>Assigned Slot</th>
+                    <th>Entry Time</th>
+                    <th>Exit Time</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>{{ record.registration_number }}</td>
+                    <td>{{ record.vehicle_type }}</td>
+                    <td>
+                        <strong>{{ record.slot_number or 'N/A' }}</strong>
+                    </td>
+                    <td>{{ record.entry_time }}</td>
+                    <td>{{ record.exit_time or 'Not exited' }}</td>
+                    <td>₹{{ "%.2f"|format(record.parking_fee or 0) }}</td>
+
+                    <td>
+                        <span class="status {{ record.status|lower }}">
+                            {{ record.status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No vehicle records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="back-link">
+    ← Back to Dashboard
+</a>
+
+{% endblock %}

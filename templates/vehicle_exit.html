@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Vehicle Exit</h1>
+    <p>Search for a parked vehicle and calculate its parking fee.</p>
+</div>
+
+<div class="entry-form records">
+
+    <form method="POST" action="{{ url_for('vehicle_exit') }}">
+
+        <label for="registration_number">
+            Vehicle Registration Number
+        </label>
+
+        <input type="text" id="registration_number" name="registration_number" placeholder="Example: KA22AB1234"
+            required>
+
+        <button type="submit" name="action" value="search" class="submit-btn">
+            Search Vehicle
+        </button>
+
+    </form>
+
+    {% if vehicle %}
+
+    <div class="vehicle-details">
+
+        <h2>Vehicle Details</h2>
+
+        <p><strong>Registration:</strong> {{ vehicle.registration_number }}</p>
+        <p><strong>Vehicle Type:</strong> {{ vehicle.vehicle_type }}</p>
+        <p><strong>Assigned Slot:</strong> {{ vehicle.slot_number }}</p>
+        <p><strong>Entry Time:</strong> {{ vehicle.entry_time }}</p>
+        <p><strong>Parking Duration:</strong> {{ duration_label }}</p>
+        <p><strong>Hourly Rate:</strong> ₹{{ "%.2f"|format(hourly_rate) }}</p>
+
+        <div class="fee-preview">
+
+            <span>Estimated Parking Fee</span>
+
+            <strong>
+                ₹{{ "%.2f"|format(estimated_fee) }}
+            </strong>
+
+            <small>
+                Calculated using actual elapsed parking time.
+            </small>
+
+        </div>
+
+        <form method="POST" action="{{ url_for('vehicle_exit') }}">
+
+            <input type="hidden" name="registration_number" value="{{ vehicle.registration_number }}">
+
+            <button type="submit" name="action" value="exit" class="submit-btn">
+                Confirm Vehicle Exit
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
